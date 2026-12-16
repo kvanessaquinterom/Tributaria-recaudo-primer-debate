@@ -1,0 +1,284 @@
+<!DOCTYPE html>
+<html lang="es-CO">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>El efecto fiscal de la reforma tributaria tras el primer debate</title>
+<style>
+:root{--bg:#fff;--ink:#111;--muted:#6b6b6b;--line:#ececec;--red:#d0021b;--pos:#e58a93;--track:#f4f4f4;--serif:Georgia,"Times New Roman",serif;--sans:"Helvetica Neue",Helvetica,Arial,sans-serif}
+*{box-sizing:border-box}
+html,body{margin:0;background:var(--bg);color:var(--ink)}
+body{font:15px/1.5 var(--sans)}
+.wrap{max-width:440px;margin:0 auto;padding:22px}
+h1{font:bold 28px/1.15 var(--serif);margin:0 0 10px;padding-top:12px;border-top:4px solid var(--red)}
+.deck{font-size:16px;line-height:1.45;margin:0 0 16px;color:#333}
+h2{font:400 21px/1.25 var(--serif);margin:0 0 10px}
+.note{font-size:13px;color:var(--muted);margin:10px 0 0}
+.calc{display:inline-block;font-size:11px;letter-spacing:.04em;text-transform:uppercase;color:var(--red);border:1px solid var(--red);border-radius:3px;padding:0 5px;vertical-align:1px}
+.pills{display:flex;flex-wrap:wrap;gap:8px;margin:0 0 14px}
+.pill{font:14px var(--sans);padding:6px 15px;border:1px solid var(--ink);border-radius:999px;background:#fff;color:var(--ink);cursor:pointer}
+.pill[aria-pressed="true"]{background:var(--ink);color:#fff}
+.pill:focus-visible,.row:focus-visible{outline:2px solid var(--red);outline-offset:2px}
+/* ilustración */
+.ilu{margin:0}
+.ilu svg{display:block;width:100%;height:auto}
+.ilu figcaption{font-size:13px;color:var(--muted);margin-top:6px}
+.key{display:inline-block;width:10px;height:10px;border-radius:50%;vertical-align:-1px;margin-right:4px}
+/* tarjetas */
+.cards{display:grid;grid-template-columns:1fr;gap:16px;margin:22px 0 28px}
+.card{border-top:3px solid var(--ink);padding-top:10px}
+.card:first-child{border-top-color:var(--red)}
+.card .lab{display:flex;align-items:flex-start;gap:6px;font-size:13px;line-height:1.3;color:var(--muted);margin-bottom:4px;min-height:34px}
+.card svg{width:17px;height:17px;flex:none;fill:none;stroke:currentColor;stroke-width:1.5;stroke-linecap:round;stroke-linejoin:round}
+.num{font:400 46px/1.05 var(--serif);white-space:nowrap}
+.card:first-child .num{color:var(--red)}
+.card .sub{font-size:13px;color:var(--muted);margin-top:4px}
+.ba{display:grid;grid-template-columns:1fr 22px 1fr;gap:8px;align-items:center;margin-top:14px;padding-top:12px;border-top:1px solid var(--line)}
+.ba svg{width:22px;height:22px;color:var(--muted)}
+.ba>div>span{display:block}
+.ba .bl{font-size:13px;color:var(--muted)}
+.ba .bn{font:400 24px/1.2 var(--serif);white-space:nowrap}
+.ba .bp{font-size:13px;color:var(--muted)}
+/* cascada */
+.row{display:grid;grid-template-columns:1fr 64px;row-gap:4px;column-gap:10px;align-items:center;width:100%;padding:8px 0;border:0;border-bottom:1px solid var(--line);background:none;font:14px/1.25 var(--sans);color:var(--ink);text-align:left;cursor:pointer}
+.row .lbl{grid-column:1/-1}
+.row .val{text-align:right;font-variant-numeric:tabular-nums;white-space:nowrap}
+.row.total .lbl,.row.total .val{font-weight:bold}
+.row.on{background:#fafafa}
+.track{position:relative;height:20px;background:var(--track)}
+.bar{position:absolute;top:0;height:100%;width:0;transition:left .8s cubic-bezier(.2,.7,.2,1),width .8s cubic-bezier(.2,.7,.2,1)}
+.legend{font-size:13px;color:var(--muted);display:flex;gap:6px 14px;flex-wrap:wrap;margin:8px 0 0}
+.sw{display:inline-block;width:12px;height:12px;vertical-align:-1px;margin-right:5px}
+.detail{border-left:3px solid var(--red);padding:8px 0 8px 14px;margin:16px 0 0;min-height:64px}
+.detail b{display:block;font:400 16px/1.3 var(--serif);margin-bottom:3px}
+.detail p{margin:0;font-size:14px;color:#333}
+.care{margin:20px 0 0;padding-top:12px;border-top:1px solid var(--line);font-size:13px;color:var(--muted)}
+.care p{margin:0 0 6px}
+footer{margin-top:22px;padding-top:12px;border-top:1px solid var(--line);font-size:13px;color:var(--muted)}
+/* entrada */
+.fade{opacity:0;transform:translateY(8px);animation:in .6s ease forwards}
+.d1{animation-delay:.1s}.d2{animation-delay:.2s}.d3{animation-delay:.3s}
+@keyframes in{to{opacity:1;transform:none}}
+@media (max-width:360px){h1{font-size:25px}.num{font-size:40px}}
+@media (prefers-reduced-motion:reduce){
+  *,*::before,*::after{animation:none!important;transition:none!important}
+  .fade{opacity:1;transform:none}
+}
+</style>
+</head>
+<body>
+<main class="wrap">
+  <h1 class="fade">El efecto fiscal de la reforma tributaria tras el primer debate</h1>
+
+  <div class="pills fade d1" role="group" aria-label="Año de la proyección">
+    <button class="pill" data-year="2028" aria-pressed="true">2028</button>
+    <button class="pill" data-year="2030" aria-pressed="false">2030</button>
+  </div>
+
+  <figure class="ilu fade d2">
+    <svg viewBox="0 0 400 116" role="img" aria-label="Ilustración: monedas avanzan por una banda hacia una alcancía; una parte cae por una compuerta antes de llegar.">
+      <g fill="none" stroke="#111" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
+        <rect x="6" y="80" width="170" height="9" rx="4.5"/>
+        <circle cx="11" cy="84.5" r="2.5"/><circle cx="70" cy="84.5" r="2.5"/><circle cx="130" cy="84.5" r="2.5"/><circle cx="171" cy="84.5" r="2.5"/>
+        <path d="M178 84 L193 104" stroke="#d0021b"/><path d="M220 84 L205 104" stroke="#d0021b"/>
+        <rect x="222" y="80" width="80" height="9" rx="4.5"/>
+        <circle cx="227" cy="84.5" r="2.5"/><circle cx="262" cy="84.5" r="2.5"/><circle cx="297" cy="84.5" r="2.5"/>
+        <ellipse cx="350" cy="68" rx="38" ry="24" fill="#fff"/>
+        <ellipse cx="390" cy="66" rx="6" ry="8" fill="#fff"/>
+        <circle cx="389" cy="63.5" r="1" fill="#111"/><circle cx="389" cy="68.5" r="1" fill="#111"/>
+        <path d="M330 49 L334 36 L345 46"/>
+        <circle cx="370" cy="59" r="1.8" fill="#111"/>
+        <path d="M336 44.5 L356 44.5" stroke-width="3"/>
+        <path d="M328 88 v12 M342 91 v9 M360 91 v9 M372 88 v12"/>
+        <path d="M312 66 c-8 -2 -8 -10 -2 -10 c5 0 3 6 -1 5"/>
+      </g>
+      <g id="coins"></g>
+    </svg>
+    <figcaption><span class="key" style="background:#111"></span>Monedas negras: efecto fiscal que conserva el texto aprobado. <span class="key" style="background:#d0021b"></span>Monedas rojas: lo que se pierde frente al proyecto radicado. La proporción cambia con el año elegido.</figcaption>
+  </figure>
+
+  <section class="cards" aria-label="Cifras principales">
+    <div class="card fade d2">
+      <div class="lab"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 4v15M6 13l6 6 6-6"/></svg><span>Cambio frente a lo radicado, <span class="yr">2028</span></span></div>
+      <div class="num" data-k="tot">−26,9</div>
+      <div class="sub">COP billones · <span data-k="totpp">−1,16</span> pp del PIB</div>
+      <div class="ba">
+        <div><span class="bl">Proyecto radicado</span><span class="bn">COP <span data-k="rad">86,4</span></span><span class="bp">billones · <span data-k="radpp">3,80</span> % del PIB</span></div>
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12h15M13 6l6 6-6 6"/></svg>
+        <div><span class="bl">Texto aprobado</span><span class="bn">COP <span data-k="apr">59,4</span></span><span class="bp">billones · <span data-k="aprpp">2,63</span> % del PIB</span></div>
+      </div>
+    </div>
+  </section>
+
+  <section aria-labelledby="h2c">
+    <h2 id="h2c">Cambios en primer debate</h2>
+    <div class="pills" role="group" aria-label="Unidad">
+      <button class="pill" data-unit="bn" aria-pressed="true">Billones de pesos</button>
+      <button class="pill" data-unit="pp" aria-pressed="false">% del PIB</button>
+    </div>
+    <div id="casc" role="list" aria-label="Cascada del efecto fiscal"></div>
+    <div class="legend"><span><i class="sw" style="background:#9a9a9a"></i>Radicado</span><span><i class="sw" style="background:var(--red)"></i>Resta</span><span><i class="sw" style="background:var(--pos)"></i>Suma</span><span><i class="sw" style="background:var(--ink)"></i>Aprobado</span></div>
+    <div class="detail" id="det" aria-live="polite"><p>Toque o pase el cursor sobre una fila para ver la descripción completa del cambio.</p></div>
+    <p class="note">Cómo leerlo: la primera barra es la mejora del balance primario que preveía el proyecto radicado. Cada barra flotante muestra cuánto la reduce (rojo) o la aumenta (rosado) un cambio aprobado en primer debate. La última es el resultado.</p>
+  </section>
+
+  <div class="care">
+    <p><b>Estimaciones.</b> Son proyecciones del Gobierno y pueden cambiar en el resto del trámite.</p>
+    <p><b>“Otros”</b> agrupa cambios de IVA, cajas y tabaco, personas naturales, efectos macroeconómicos y SGP, entre otros, sin desglose.</p>
+  </div>
+
+  <footer>Fuente: Ministerio de Hacienda y Crédito Público (MHCP), cálculos de la Dirección General de Política Macroeconómica (DGPM).</footer>
+</main>
+
+<script>
+(function(){
+  var RM = window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches;
+  var D = {
+    rad:{2028:[86.4,3.80],2030:[108.7,4.22]},
+    apr:{2028:[59.4,2.63],2030:[73.1,2.88]},
+    tot:{2028:[-26.9,-1.16],2030:[-35.6,-1.34]},
+    items:[
+      {c:'IVA y EfectIVA',t:'No ampliar la base del IVA a alimentos, insumos agropecuarios y seguros de salud, y no implementar EfectIVA',v:{2028:[-10.6,-0.47],2030:[-12.1,-0.48]}},
+      {c:'Licores y cerveza',t:'No modificar el impuesto de licores y moderar el incremento del impuesto a la cerveza',v:{2028:[-8.8,-0.39],2030:[-10.2,-0.40]}},
+      {c:'ICA, GMF, dividendos y patrimonio',t:'Descuentos de ICA y GMF, reducción del impuesto a los dividendos y eliminación del impuesto al patrimonio',v:{2028:[-8.3,-0.37],2030:[-9.6,-0.38]}},
+      {c:'Gastos de la rama judicial',t:'No ajustar los gastos de personal de la rama judicial',v:{2028:[-2.6,-0.12],2030:[-5.8,-0.23]}},
+      {c:'Aportes a salud, SENA e ICBF',t:'Moderar el incremento en las contribuciones del empleador a salud, SENA e ICBF',v:{2028:[-2.7,-0.12],2030:[-3.6,-0.14]}},
+      {c:'Renta de empresas y sobretasa',t:'No reducir la tarifa de renta de personas jurídicas y crear la sobretasa de 5 pp a las empresas más grandes',v:{2028:[17.1,0.76],2030:[19.3,0.76]}},
+      {c:'Otros',t:'Otros: demás cambios de IVA, cajas y tabaco, personas naturales, efectos macroeconómicos y SGP, entre otros',v:{2028:[-11.1,-0.46],2030:[-13.6,-0.47]}}
+    ]
+  };
+  var year=2028, unit='bn', current=null;
+
+  function f(v,d,plus){
+    var s=Math.abs(v).toLocaleString('es-CO',{minimumFractionDigits:d,maximumFractionDigits:d});
+    return (v<0?'−':(plus&&v>0?'+':''))+s;
+  }
+  function $(s,c){return (c||document).querySelector(s)}
+  function $$(s,c){return Array.prototype.slice.call((c||document).querySelectorAll(s))}
+  function lostPct(y){return Math.round((1-D.apr[y][0]/D.rad[y][0])*100)}
+
+  /* cifras que cuentan */
+  function count(el,to,d,suf){
+    var from=parseFloat(el.getAttribute('data-v')); if(isNaN(from))from=0;
+    el.setAttribute('data-v',to); suf=suf||'';
+    if(RM){el.textContent=f(to,d)+suf;return}
+    var t0=null;
+    function step(ts){
+      if(!t0)t0=ts; var p=Math.min((ts-t0)/900,1), e=1-Math.pow(1-p,3);
+      el.textContent=f(from+(to-from)*e,d)+suf;
+      if(p<1)requestAnimationFrame(step);
+    }
+    requestAnimationFrame(step);
+  }
+  function cards(){
+    count($('[data-k="tot"]'),D.tot[year][0],1);
+    count($('[data-k="totpp"]'),D.tot[year][1],2);
+    count($('[data-k="rad"]'),D.rad[year][0],1);
+    count($('[data-k="radpp"]'),D.rad[year][1],2);
+    count($('[data-k="apr"]'),D.apr[year][0],1);
+    count($('[data-k="aprpp"]'),D.apr[year][1],2);
+    $$('.yr').forEach(function(e){e.textContent=year});
+  }
+
+  /* cascada */
+  var casc=$('#casc');
+  function build(){
+    var h='<button class="row total" role="listitem" data-i="rad"><span class="lbl">Proyecto radicado</span><span class="track"><span class="bar" style="background:#9a9a9a"></span></span><span class="val"></span></button>';
+    D.items.forEach(function(it,i){h+='<button class="row" role="listitem" data-i="'+i+'"><span class="lbl">'+it.c+'</span><span class="track"><span class="bar"></span></span><span class="val"></span></button>'});
+    h+='<button class="row total" role="listitem" data-i="apr"><span class="lbl">Texto aprobado en primer debate</span><span class="track"><span class="bar" style="background:#111"></span></span><span class="val"></span></button>';
+    casc.innerHTML=h;
+    $$('.row',casc).forEach(function(r){
+      ['mouseenter','focus','click'].forEach(function(ev){r.addEventListener(ev,function(){detail(r.getAttribute('data-i'))})});
+    });
+  }
+  function draw(){
+    var k=unit==='bn'?0:1, d=k?2:1, max=k?4.4:115, rows=$$('.row',casc), cum=D.rad[year][k];
+    function place(row,a,b,col,txt){
+      var bar=$('.bar',row), lo=Math.min(a,b), hi=Math.max(a,b);
+      bar.style.left=(lo/max*100)+'%'; bar.style.width=((hi-lo)/max*100)+'%';
+      if(col)bar.style.background=col;
+      $('.val',row).textContent=txt;
+    }
+    place(rows[0],0,cum,null,f(cum,d)+(k?' %':''));
+    D.items.forEach(function(it,i){
+      var v=it.v[year][k];
+      place(rows[i+1],cum,cum+v,v<0?'var(--red)':'var(--pos)',f(v,d,true));
+      cum+=v;
+    });
+    var a=D.apr[year][k];
+    place(rows[rows.length-1],0,a,null,f(a,d)+(k?' %':''));
+    if(current!==null)detail(current);
+  }
+  /* el detalle solo muestra lo que no está ya en la fila: la otra unidad y el otro año */
+  function other(v,k){return k===0? f(v[1],2,true)+' pp del PIB' : 'COP '+f(v[0],1,true)+' billones'}
+  function detail(i){
+    current=i;
+    $$('.row',casc).forEach(function(r){r.classList.toggle('on',r.getAttribute('data-i')===String(i))});
+    var k=unit==='bn'?0:1, oy=year===2028?2030:2028, el=$('#det');
+    if(i==='rad'||i==='apr'){
+      el.innerHTML='<b>'+(i==='rad'?'Proyecto radicado':'Texto aprobado en primer debate')+'</b><p>Equivale a '+(k===0? f(D[i][year][1],2)+' % del PIB' : 'COP '+f(D[i][year][0],1)+' billones')+' en '+year+'.</p>';
+      return;
+    }
+    var it=D.items[+i];
+    el.innerHTML='<b>'+it.t+'</b><p>Equivale a '+other(it.v[year],k)+' en '+year+'. En '+oy+': COP '+f(it.v[oy][0],1,true)+' billones ('+f(it.v[oy][1],2,true)+' pp del PIB).</p>';
+  }
+
+  /* ilustración: banda, compuerta y alcancía */
+  var NS='http://www.w3.org/2000/svg', G=$('#coins'), coins=[], acc=0, last=0, lastSpawn=0;
+  function ratio(){return 1-D.apr[year][0]/D.rad[year][0]}
+  function nextLost(){acc+=ratio(); if(acc>=1){acc-=1;return true} return false}
+  function mk(lost,x,y){
+    var g=document.createElementNS(NS,'g'), c=document.createElementNS(NS,'circle'), i=document.createElementNS(NS,'circle');
+    c.setAttribute('r',7); c.setAttribute('fill',lost?'#d0021b':'#111');
+    i.setAttribute('r',4); i.setAttribute('fill','none'); i.setAttribute('stroke','#fff'); i.setAttribute('stroke-width','1.2');
+    g.appendChild(c); g.appendChild(i); G.appendChild(g);
+    var o={x:x,y:y,lost:lost,st:'belt',vy:0,t:0,g:g}; pos(o); return o;
+  }
+  function pos(o){o.g.setAttribute('transform','translate('+o.x.toFixed(1)+','+o.y.toFixed(1)+')')}
+  function tick(ts){
+    if(!last)last=ts; var dt=Math.min((ts-last)/1000,.05); last=ts;
+    if(ts-lastSpawn>560){lastSpawn=ts; coins.push(mk(nextLost(),6,72))}
+    for(var n=coins.length-1;n>=0;n--){
+      var o=coins[n];
+      if(o.st==='belt'){
+        o.x+=45*dt;
+        if(o.lost&&o.x>=190)o.st='fall';
+        else if(!o.lost&&o.x>=300){o.st='fly';o.x0=o.x;o.y0=o.y}
+      }else if(o.st==='fall'){
+        o.vy+=380*dt; o.y+=o.vy*dt; o.x+=10*dt;
+        o.g.style.opacity=Math.max(0,1-(o.y-72)/40);
+        if(o.y>116){G.removeChild(o.g);coins.splice(n,1);continue}
+      }else{
+        o.t+=dt/.55; var t=Math.min(o.t,1);
+        o.x=o.x0+(346-o.x0)*t; o.y=(1-t)*(1-t)*o.y0+2*(1-t)*t*18+t*t*44;
+        if(t>=1){G.removeChild(o.g);coins.splice(n,1);continue}
+      }
+      pos(o);
+    }
+    requestAnimationFrame(tick);
+  }
+  function still(){
+    G.innerHTML=''; acc=0;
+    [20,50,80,110,140,165,240,270].forEach(function(x){mk(x<180?nextLost():false,x,72)});
+    mk(true,194,98).g.style.opacity=.6;
+  }
+
+  /* controles */
+  $$('[data-year]').forEach(function(b){b.addEventListener('click',function(){
+    year=+b.getAttribute('data-year');
+    $$('[data-year]').forEach(function(x){x.setAttribute('aria-pressed',x===b)});
+    cards(); draw(); if(RM)still();
+  })});
+  $$('[data-unit]').forEach(function(b){b.addEventListener('click',function(){
+    unit=b.getAttribute('data-unit');
+    $$('[data-unit]').forEach(function(x){x.setAttribute('aria-pressed',x===b)});
+    draw();
+  })});
+
+  build(); cards();
+  requestAnimationFrame(function(){requestAnimationFrame(draw)});
+  if(RM)still(); else requestAnimationFrame(tick);
+})();
+</script>
+</body>
+</html>
